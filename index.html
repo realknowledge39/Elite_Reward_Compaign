@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏆 Official Lucky Draw 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap');
+
+    body {
+      margin: 0; padding: 0; background: linear-gradient(135deg, #0a0a0a, #1a0000);
+      color: #fff; font-family: 'Roboto', sans-serif; text-align: center; min-height: 100vh;
+    }
+    .header {
+      background: linear-gradient(90deg, #ffd700, #ffaa00);
+      color: #000; padding: 20px 0; font-weight: bold; box-shadow: 0 4px 15px rgba(255,215,0,0.3);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8em; margin: 30px 0 10px; text-shadow: 0 0 15px #ffd700;
+    }
+    .badge {
+      display: inline-block; background: #ff0000; color: white;
+      padding: 12px 35px; border-radius: 50px; font-size: 1.3em; margin: 15px 0;
+      box-shadow: 0 0 15px rgba(255,0,0,0.5);
+    }
+    .prize-box {
+      background: linear-gradient(145deg, #1f1f1f, #0f0f0f);
+      border: 3px solid #ffd700; border-radius: 20px; padding: 45px 20px;
+      margin: 30px auto; max-width: 720px; box-shadow: 0 0 50px rgba(255,215,0,0.6);
+    }
+    .prize-name {
+      font-size: 2.7em; color: #ffd700; margin: 15px 0; font-weight: bold;
+    }
+
+    .steps-box, .winners-box {
+      background: #111; border: 2px solid #ffd700; border-radius: 15px;
+      padding: 35px; max-width: 720px; margin: 40px auto;
+      box-shadow: 0 0 30px rgba(255,215,0,0.4);
+    }
+    .winners-list {
+      height: 320px; overflow: hidden; position: relative;
+      border-top: 1px solid #333; padding-top: 10px;
+    }
+    .winner-item {
+      padding: 13px 10px; border-bottom: 1px solid #333;
+      text-align: left; font-size: 1.07em;
+    }
+
+    button.claim {
+      padding: 26px 90px; font-size: 27px; font-weight: bold;
+      background: linear-gradient(#ffd700, #ffaa00); color: #000;
+      border: none; border-radius: 50px; cursor: pointer;
+      box-shadow: 0 0 45px #ffd700; margin: 35px 0;
+      transition: all 0.3s;
+    }
+    button.claim:hover { transform: scale(1.08); }
+
+    /* Social Share Buttons */
+    .share-box {
+      margin: 40px auto; max-width: 720px;
+    }
+    .share-title {
+      color: #ffd700; font-size: 1.5em; margin-bottom: 15px;
+    }
+    .share-buttons {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 15px;
+    }
+    .share-btn {
+      padding: 12px 25px; font-size: 1.1em; border-radius: 50px;
+      color: white; text-decoration: none; display: inline-flex;
+      align-items: center; gap: 8px; font-weight: bold;
+      transition: all 0.3s;
+    }
+    .share-btn:hover { transform: scale(1.1); }
+    .whatsapp { background: #25D366; }
+    .facebook { background: #1877F2; }
+    .twitter { background: #1DA1F2; }
+    .telegram { background: #229ED9; }
+    .copy { background: #666; }
+
+    .feedback {
+      margin: 45px auto; max-width: 720px;
+    }
+    .thumb-btn {
+      font-size: 3.8em; padding: 15px 30px; margin: 0 25px;
+      background: #222; border: 3px solid #444; border-radius: 20px;
+      cursor: pointer; transition: 0.3s;
+    }
+    .thumb-btn:hover { transform: scale(1.2); }
+    .count { font-size: 1.7em; margin-top: 10px; color: #00ff88; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>🏆 OFFICIAL LUCKY DRAW 2026</h2>
+  </div>
+
+  <div class="container">
+    <h1>Try Your Luck Today</h1>
+    
+    <p style="font-size:1.45em; max-width:700px; margin:20px auto; color:#ddd;">
+      If you are lucky, follow the steps below to claim your prize.
+    </p>
+
+    <div class="badge">Only 100 Lucky Users Today</div>
+
+    <div class="prize-box">
+      <p style="color:#ffd700; font-size:1.4em;">Today's Exclusive Prize</p>
+      <div class="prize-name" id="prizeName">₹1200 UPI Cash</div>
+      <p style="color:#aaa;">Worth ₹500 - ₹5000</p>
+    </div>
+
+    <button class="claim" onclick="claimPrize()">🚀 CLICK HERE TO START CLAIMING YOUR PRIZE 🚀</button>
+
+    <!-- Steps -->
+    <div class="steps-box">
+      <h2 style="text-align:center; color:#ffd700;">📋 How to Claim Your Prize (Step by Step)</h2>
+      <ol>
+        <li><strong>Click the big golden button above</strong> — It will open the first page.</li>
+        <li>On the first page, click <strong>"Continue"</strong>. Complete captcha if shown.</li>
+        <li>On the 2nd & 3rd page: Click “Continue”, wait for timer, then click “Get Link”.</li>
+        <li>On final page, wait for timer and click “Continue” or “Get Link”.</li>
+      </ol>
+    </div>
+
+    <!-- Recent Winners -->
+    <div class="winners-box">
+      <div class="winners-title">🔥 Recent Lucky Winners (Live)</div>
+      <div class="winners-list" id="winnersList"></div>
+    </div>
+
+    <!-- Social Share -->
+    <div class="share-box">
+      <div class="share-title">🔗 Share with Friends & Get More Chances</div>
+      <div class="share-buttons">
+        <a href="#" onclick="shareWhatsApp()" class="share-btn whatsapp">📱 WhatsApp</a>
+        <a href="#" onclick="shareFacebook()" class="share-btn facebook">👍 Facebook</a>
+        <a href="#" onclick="shareTwitter()" class="share-btn twitter">🐦 X (Twitter)</a>
+        <a href="#" onclick="shareTelegram()" class="share-btn telegram">✈️ Telegram</a>
+        <a href="#" onclick="copyLink()" class="share-btn copy">📋 Copy Link</a>
+      </div>
+    </div>
+
+    <!-- Feedback -->
+    <div class="feedback">
+      <div style="font-size:1.35em; margin-bottom:20px; color:#ddd;">
+        After completing all steps:<br>
+        👍 Thumbs Up if you won<br>
+        👎 Thumbs Down if unlucky
+      </div>
+      <div>
+        <span class="thumb-btn" id="thumbsUp">👍</span>
+        <span class="count" id="upCount">0</span>
+      </div>
+      <div style="margin-top:25px;">
+        <span class="thumb-btn" id="thumbsDown">👎</span>
+        <span class="count" id="downCount">0</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============== YOUR CLAIM LINKS ==============
+    const claimLinks = [
+        "https://tpi.li/ebJDkUa7mI",
+        "https://tpi.li/YI9ntZJBMB",
+        "https://tpi.li/bKadwVsO7G",
+        "https://tpi.li/M7UN0fvc",
+        "https://tpi.li/NoCeGSyZ",
+        "https://tpi.li/TjKV5",
+        "https://tpi.li/gvgk",
+        "https://tpi.li/rYDHWx",
+        "https://tpi.li/ILHLdL",
+        "https://tpi.li/QBMYNe"
+    ];
+
+    const pageUrl = window.location.href;
+    const pageTitle = "I just got selected for ₹1200 UPI Cash Lucky Draw!";
+
+    // Daily Prize
+    const dailyPrizes = ["₹1200 UPI Cash","₹1000 Paytm Cash","₹500 Amazon Voucher","₹2000 Flipkart Gift","₹1500 Paytm Cash","Free Fire 5000 Diamonds","BGMI UC Pack"];
+    function getDailyPrize() {
+      const today = new Date().toISOString().slice(0,10);
+      let seed = 0;
+      for (let i = 0; i < today.length; i++) seed += today.charCodeAt(i);
+      return dailyPrizes[seed % dailyPrizes.length];
+    }
+    document.getElementById('prizeName').textContent = getDailyPrize();
+
+    // Winners List
+    const winners = [];
+    function generateWinners() {
+      const cities = ["Mumbai","Delhi","Bangalore","Hyderabad","Chennai","Pune","Kolkata","Ahmedabad","Lucknow","Jaipur","Surat","Kanpur"];
+      const prizesList = ["₹1200 UPI Cash","₹800 Amazon Voucher","Free Fire Diamonds","₹1500 Paytm","BGMI UC","Boat Earbuds"];
+      const names = ["Rahul","Priya","Amit","Sneha","Vikas","Neha","Sanjay","Anjali","Rohit","Kavita","Arjun","Meena","Vivek","Swati","Deepak"];
+
+      for (let i = 0; i < 120; i++) {
+        const name = names[Math.floor(Math.random()*names.length)] + " " + ["Kumar","Singh","Patel","Reddy","Sharma","Verma","Gupta"][Math.floor(Math.random()*7)];
+        const city = cities[Math.floor(Math.random()*cities.length)];
+        const prize = prizesList[Math.floor(Math.random()*prizesList.length)];
+        winners.push(`${name}, ${city} - Won ${prize}`);
+      }
+    }
+
+    function createWinnersList() {
+      generateWinners();
+      const container = document.getElementById('winnersList');
+      winners.forEach(w => {
+        const div = document.createElement('div');
+        div.className = 'winner-item';
+        div.innerHTML = `✅ ${w}`;
+        container.appendChild(div);
+      });
+
+      let scrollPos = 0;
+      setInterval(() => {
+        scrollPos += 1.3;
+        container.scrollTop = scrollPos;
+        if (scrollPos > container.scrollHeight - 350) scrollPos = 0;
+      }, 50);
+    }
+
+    // Random Link Claim Function
+    function claimPrize() {
+      const randomIndex = Math.floor(Math.random() * claimLinks.length);
+      const selectedLink = claimLinks[randomIndex];
+      
+      window.open(selectedLink, '_blank');
+    }
+
+    // Social Sharing Functions
+    function shareWhatsApp() {
+      const text = encodeURIComponent(pageTitle + "\n" + pageUrl);
+      window.open(`https://wa.me/?text=${text}`, "_blank");
+    }
+    function shareFacebook() {
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`, "_blank");
+    }
+    function shareTwitter() {
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(pageTitle)}&url=${encodeURIComponent(pageUrl)}`, "_blank");
+    }
+    function shareTelegram() {
+      window.open(`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(pageTitle)}`, "_blank");
+    }
+    function copyLink() {
+      navigator.clipboard.writeText(pageUrl).then(() => {
+        alert("✅ Link Copied! Share with friends to increase your luck!");
+      });
+    }
+
+    // Thumbs Feedback
+    function initCounters() {
+      const now = Date.now();
+      let data = JSON.parse(localStorage.getItem('luckyFeedback')) || {up: 189, down: 42, expiry: now + 86400000};
+      if (now > data.expiry) data = {up: 78, down: 21, expiry: now + 86400000};
+
+      document.getElementById('upCount').textContent = data.up;
+      document.getElementById('downCount').textContent = data.down;
+
+      document.getElementById('thumbsUp').onclick = () => {
+        data.up++; 
+        document.getElementById('upCount').textContent = data.up;
+        localStorage.setItem('luckyFeedback', JSON.stringify(data));
+      };
+      document.getElementById('thumbsDown').onclick = () => {
+        data.down++; 
+        document.getElementById('downCount').textContent = data.down;
+        localStorage.setItem('luckyFeedback', JSON.stringify(data));
+      };
+    }
+
+    window.onload = () => {
+      createWinnersList();
+      initCounters();
+    };
+  </script>
+</body>
+</html>
